@@ -1,0 +1,420 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de Bord - ONG ADJAHI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .welcome-banner {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        padding: 2rem;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card-dashboard {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        transition: all 0.3s;
+        height: 100%;
+        border-left: 4px solid;
+    }
+
+    .stat-card-dashboard:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    .stat-card-dashboard.primary {
+        border-left-color: var(--primary-color);
+    }
+
+    .stat-card-dashboard.success {
+        border-left-color: var(--success-color);
+    }
+
+    .stat-card-dashboard.warning {
+        border-left-color: var(--warning-color);
+    }
+
+    .stat-card-dashboard.danger {
+        border-left-color: var(--danger-color);
+    }
+
+    .stat-card-dashboard .icon {
+        font-size: 2.5rem;
+        opacity: 0.8;
+        margin-bottom: 1rem;
+    }
+
+    .stat-card-dashboard h3 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .stat-card-dashboard p {
+        margin: 0;
+        color: #718096;
+        font-weight: 500;
+    }
+
+    .quick-actions {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .quick-action-btn {
+        display: block;
+        width: 100%;
+        padding: 1rem;
+        margin-bottom: 0.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        color: var(--dark-color);
+        background: #f7fafc;
+        transition: all 0.3s;
+        border-left: 3px solid var(--primary-color);
+    }
+
+    .quick-action-btn:hover {
+        background: rgba(44, 122, 123, 0.1);
+        color: var(--primary-color);
+        transform: translateX(5px);
+    }
+
+    .rdv-item {
+        padding: 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        transition: all 0.3s;
+    }
+
+    .rdv-item:hover {
+        background: #f7fafc;
+    }
+
+    .rdv-item:last-child {
+        border-bottom: none;
+    }
+
+    .chart-container {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        margin-bottom: 2rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Welcome Banner -->
+<div class="welcome-banner">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h2><i class="fas fa-hand-sparkles"></i> Bienvenue, {{ user.prenom }} {{ user.nom }}</h2>
+            <p class="mb-0">
+                <i class="fas fa-user-tag"></i> Rôle: <strong>{{ user.role|upper }}</strong> | 
+                <i class="fas fa-map-marker-alt"></i> Zone: <strong>{{ user.zone }}</strong>
+            </p>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <h4><i class="fas fa-calendar"></i> {{ now().strftime('%d/%m/%Y') }}</h4>
+            <p class="mb-0">{{ now().strftime('%H:%M') }}</p>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card-dashboard primary">
+            <div class="icon text-primary">
+                <i class="fas fa-users"></i>
+            </div>
+            <h3>{{ stats.total_patients }}</h3>
+            <p>Patients Suivis</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card-dashboard success">
+            <div class="icon text-success">
+                <i class="fas fa-baby"></i>
+            </div>
+            <h3>{{ stats.cpn_ce_mois }}</h3>
+            <p>CPN ce Mois</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card-dashboard warning">
+            <div class="icon text-warning">
+                <i class="fas fa-virus"></i>
+            </div>
+            <h3>{{ stats.vih_actifs }}</h3>
+            <p>Patients VIH Actifs</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card-dashboard danger">
+            <div class="icon text-danger">
+                <i class="fas fa-lungs"></i>
+            </div>
+            <h3>{{ stats.tb_actifs }}</h3>
+            <p>Cas TB en Traitement</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Main Content Area -->
+    <div class="col-md-8">
+        <!-- Charts Section -->
+        <div class="chart-container">
+            <h5 class="mb-3">
+                <i class="fas fa-chart-line text-primary"></i> Activités des 6 Derniers Mois
+            </h5>
+            <canvas id="activitiesChart" height="80"></canvas>
+        </div>
+
+        <!-- Upcoming Appointments -->
+        {% if user.role in ['medecin', 'sage_femme'] %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar-check"></i> Accouchements Prévus (30 prochains jours)
+                </h5>
+            </div>
+            <div class="card-body p-0">
+                {% if rdv_proches %}
+                    {% for rdv in rdv_proches %}
+                    <div class="rdv-item">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <strong>{{ rdv.patient.prenom }} {{ rdv.patient.nom }}</strong><br>
+                                <small class="text-muted">
+                                    <i class="fas fa-file-medical"></i> {{ rdv.patient.numero_dossier }}
+                                </small>
+                            </div>
+                            <div class="col-md-4">
+                                <i class="fas fa-calendar"></i> {{ rdv.date_prevue_accouchement.strftime('%d/%m/%Y') }}
+                            </div>
+                            <div class="col-md-2 text-end">
+                                <a href="{{ url_for('fiche_patient', patient_id=rdv.patient.id) }}" 
+                                   class="btn btn-sm btn-primary">
+                                    <i class="fas fa-eye"></i> Voir
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="p-4 text-center text-muted">
+                        <i class="fas fa-calendar-times fa-3x mb-3"></i>
+                        <p>Aucun accouchement prévu dans les 30 prochains jours</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Recent Activities -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-clock"></i> Activités Récentes
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <div class="list-group-item">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <i class="fas fa-user-plus text-success fa-2x"></i>
+                            </div>
+                            <div>
+                                <strong>Nouveau patient enregistré</strong>
+                                <p class="mb-0 text-muted">Marie Koné - Il y a 2 heures</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <i class="fas fa-baby text-primary fa-2x"></i>
+                            </div>
+                            <div>
+                                <strong>CPN3 effectuée</strong>
+                                <p class="mb-0 text-muted">Awa Traoré - Il y a 4 heures</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <i class="fas fa-pills text-warning fa-2x"></i>
+                            </div>
+                            <div>
+                                <strong>Suivi VIH mis à jour</strong>
+                                <p class="mb-0 text-muted">Patient #ADJ001234 - Hier</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-md-4">
+        <!-- Quick Actions -->
+        <div class="quick-actions mb-4">
+            <h5 class="mb-3">
+                <i class="fas fa-bolt"></i> Actions Rapides
+            </h5>
+            <a href="{{ url_for('nouveau_patient') }}" class="quick-action-btn">
+                <i class="fas fa-user-plus"></i> Nouveau Patient
+            </a>
+            {% if user.role in ['medecin', 'sage_femme'] %}
+            <a href="{{ url_for('liste_cpn') }}" class="quick-action-btn">
+                <i class="fas fa-baby"></i> Nouvelle CPN
+            </a>
+            {% endif %}
+            <a href="{{ url_for('liste_patients') }}" class="quick-action-btn">
+                <i class="fas fa-search"></i> Rechercher Patient
+            </a>
+            <a href="{{ url_for('nouveau_message') }}" class="quick-action-btn">
+                <i class="fas fa-envelope"></i> Envoyer Message
+            </a>
+            {% if user.role == 'admin' %}
+            <a href="{{ url_for('admin_rapports') }}" class="quick-action-btn">
+                <i class="fas fa-file-alt"></i> Générer Rapport
+            </a>
+            {% endif %}
+        </div>
+
+        <!-- Messages -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-envelope"></i> Messages
+                    {% if stats.messages_non_lus > 0 %}
+                    <span class="badge bg-danger float-end">{{ stats.messages_non_lus }}</span>
+                    {% endif %}
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if stats.messages_non_lus > 0 %}
+                <p class="text-center">
+                    <i class="fas fa-inbox fa-3x text-primary mb-3"></i><br>
+                    Vous avez <strong>{{ stats.messages_non_lus }}</strong> nouveau(x) message(s)
+                </p>
+                <a href="{{ url_for('messagerie') }}" class="btn btn-primary w-100">
+                    <i class="fas fa-envelope-open"></i> Consulter
+                </a>
+                {% else %}
+                <p class="text-center text-muted mb-0">
+                    <i class="fas fa-inbox fa-2x mb-2"></i><br>
+                    Aucun nouveau message
+                </p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Health Indicator -->
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-heartbeat"></i> Indicateurs Santé
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Consultations PSY</span>
+                        <strong>{{ stats.consultations_psy }}</strong>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-success" 
+                             style="width: {{ (stats.consultations_psy / 100 * 100) if stats.consultations_psy < 100 else 100 }}%">
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Taux de Suivi VIH</span>
+                        <strong>95%</strong>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-warning" style="width: 95%"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Observance TB</span>
+                        <strong>88%</strong>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-danger" style="width: 88%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Activities Chart
+    const ctx = document.getElementById('activitiesChart');
+    if (ctx) {
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre'],
+                datasets: [
+                    {
+                        label: 'CPN',
+                        data: [45, 52, 48, 60, 55, {{ stats.cpn_ce_mois }}],
+                        borderColor: '#48bb78',
+                        backgroundColor: 'rgba(72, 187, 120, 0.1)',
+                        tension: 0.4
+                    },
+                    {
+                        label: 'VIH',
+                        data: [30, 28, 32, 35, 33, {{ stats.vih_actifs }}],
+                        borderColor: '#ed8936',
+                        backgroundColor: 'rgba(237, 131, 54, 0.1)',
+                        tension: 0.4
+                    },
+                    {
+                        label: 'TB',
+                        data: [15, 12, 18, 14, 16, {{ stats.tb_actifs }}],
+                        borderColor: '#e53e3e',
+                        backgroundColor: 'rgba(229, 62, 62, 0.1)',
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    }
+</script>
+{% endblock %}

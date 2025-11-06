@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Gestion des utilisateurs{% endblock %}
+{% block content %}
+<div class="page-header"><h1><i class="fas fa-user-cog"></i> Gestion des Utilisateurs</h1></div>
+<div class="card"><div class="card-body table-responsive">
+    <table class="table table-hover"><thead><tr><th>Nom</th><th>Prénom</th><th>Email</th><th>Rôle</th><th>Zone</th><th>Actif</th></tr></thead><tbody>
+    {% for u in utilisateurs %}
+    <tr><td>{{ u.nom }}</td><td>{{ u.prenom }}</td><td>{{ u.email }}</td><td><span class="badge bg-info">{{ u.role }}</span></td><td>{{ u.zone or '-' }}</td><td>{% if u.actif %}<span class="badge bg-success">Oui</span>{% else %}<span class="badge bg-danger">Non</span>{% endif %}</td></tr>
+    {% else %}<tr><td colspan="6" class="text-center text-muted">Aucun utilisateur trouvé.</td></tr>{% endfor %}
+    </tbody></table></div></div>
+{% endblock %}

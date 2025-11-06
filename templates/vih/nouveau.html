@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Nouveau suivi VIH{% endblock %}
+{% block content %}
+<div class="page-header"><h1><i class="fas fa-virus"></i> Nouveau Suivi VIH</h1><p>Patient : <strong>{{ patient.prenom }} {{ patient.nom }}</strong></p></div>
+<form method="POST">
+    <div class="card"><div class="card-body row g-3">
+        <div class="col-md-4"><label>Date dépistage</label><input type="date" name="date_depistage" class="form-control" required></div>
+        <div class="col-md-4"><label>Statut</label><select name="statut" class="form-control"><option value="positif">Positif</option><option value="negatif">Négatif</option></select></div>
+        <div class="col-md-4"><label>Date début traitement</label><input type="date" name="date_debut_traitement" class="form-control"></div>
+        <div class="col-md-6"><label>Régime ARV</label><input type="text" name="regime_arv" class="form-control"></div>
+        <div class="col-md-3"><label>Charge virale</label><input type="text" name="charge_virale" class="form-control"></div>
+        <div class="col-md-3"><label>CD4</label><input type="number" name="cd4" class="form-control"></div>
+        <div class="col-md-4"><label>Observance</label><input type="text" name="observance" class="form-control"></div>
+        <div class="col-md-4"><label>Prochain RDV</label><input type="date" name="prochain_rdv" class="form-control"></div>
+        <div class="col-md-12"><label>Notes</label><textarea name="notes" class="form-control" rows="3"></textarea></div>
+    </div>
+    <div class="card-footer text-end">
+        <button class="btn btn-primary"><i class="fas fa-save"></i> Enregistrer</button>
+        <a href="{{ url_for('fiche_patient', patient_id=patient.id) }}" class="btn btn-secondary">Annuler</a>
+    </div></div>
+</form>
+{% endblock %}

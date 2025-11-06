@@ -1,0 +1,47 @@
+{
+    "initial_users": [
+        {
+            "nom": "ADMIN",
+            "prenom": "Super",
+            "email": "admin@ong.ci",
+            "telephone": "0100000000",
+            "mot_de_passe_clair": "SuperAdmin2025",
+            "role": "admin",
+            "zone": "Abidjan",
+            "actif": true
+        },
+        {
+            "nom": "DUPONT",
+            "prenom": "Dr Marie",
+            "email": "marie.dupont@ong.ci",
+            "telephone": "0100000001",
+            "mot_de_passe_clair": "Medecin2025",
+            "role": "medecin",
+            "zone": "Grand-Bassam",
+            "actif": true
+        },
+        {
+            "nom": "KONE",
+            "prenom": "Mme Aïcha",
+            "email": "aicha.kone@ong.ci",
+            "telephone": "0100000002",
+            "mot_de_passe_clair": "SageFemme2025",
+            "role": "sage_femme",
+            "zone": "Bonoua",
+            "actif": true
+        }
+    ],
+    "initial_patients": [
+        {
+            "numero_dossier": "ADJ000001",
+            "nom": "TRAORE",
+            "prenom": "Fatou",
+            "date_naissance": "1990-05-15",
+            "sexe": "F",
+            "telephone": "0700000003",
+            "adresse": "Quartier France, Grand-Bassam",
+            "zone": "Grand-Bassam",
+            "actif": true
+        }
+    ]
+}

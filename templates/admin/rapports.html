@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Rapports Mensuels{% endblock %}
+{% block content %}
+<div class="page-header"><h1><i class="fas fa-file-alt"></i> Rapports Mensuels</h1></div>
+<form method="get" class="mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3"><label>Mois</label><input type="month" name="mois" value="{{ mois }}" class="form-control"></div>
+        <div class="col-md-2"><button class="btn btn-primary"><i class="fas fa-search"></i> Consulter</button></div>
+    </div>
+</form>
+<div class="row g-3">
+    <div class="col-md-3"><div class="stat-card text-center"><h3>{{ rapport.cpn }}</h3><p>Consultations Prénatales</p></div></div>
+    <div class="col-md-3"><div class="stat-card text-center"><h3>{{ rapport.vih }}</h3><p>Suivis VIH</p></div></div>
+    <div class="col-md-3"><div class="stat-card text-center"><h3>{{ rapport.tb }}</h3><p>Cas Tuberculose</p></div></div>
+    <div class="col-md-3"><div class="stat-card text-center"><h3>{{ rapport.psy }}</h3><p>Consultations Psychologiques</p></div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+
+{% block title %}Nouveau Patient - ONG ADJAHI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1><i class="fas fa-user-plus"></i> Enregistrer un Nouveau Patient</h1>
+            <p class="mb-0">Remplissez le formulaire ci-dessous</p>
+        </div>
+        <div>
+            <a href="{{ url_for('liste_patients') }}" class="btn btn-light btn-lg">
+                <i class="fas fa-arrow-left"></i> Retour à la liste
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 offset-lg-2">
+        <form method="POST" action="{{ url_for('nouveau_patient') }}" class="needs-validation" novalidate>
+            
+            <!-- Informations Personnelles -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-user"></i> Informations Personnelles
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="nom" class="form-label">
+                                <i class="fas fa-user"></i> Nom <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" 
+                                   class="form-control form-control-lg" 
+                                   id="nom" 
+                                   name="nom" 
+                                   required
+                                   placeholder="Nom de famille">
+                            <div class="invalid-feedback">
+                                Veuillez saisir le nom du patient.
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="prenom" class="form-label">
+                                <i class="fas fa-user"></i> Prénom(s) <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" 
+                                   class="form-control form-control-lg" 
+                                   id="prenom" 
+                                   name="prenom" 
+                                   required
+                                   placeholder="Prénom(s)">
+                            <div class="invalid-feedback">
+                                Veuillez saisir le prénom du patient.
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="date_naissance" class="form-label">
+                                <i class="fas fa-birthday-cake"></i> Date de Naissance <span class="text-danger">*</span>
+                            </label>
+                            <input type="date" 
+                                   class="form-control form-control-lg" 
+                                   id="date_naissance" 
+                                   name="date_naissance" 
+                                   required
+                                   max="{{ now().strftime('%Y-%m-%d') }}">
+                            <div class="invalid-feedback">
+                                Veuillez saisir la date de naissance.
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="sexe" class="form-label">
+                                <i class="fas fa-venus-mars"></i> Sexe <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select form-select-lg" id="sexe" name="sexe" required>
+                                <option value="">Choisir...</option>
+                                <option value="F">Féminin</option>
+                                <option value="M">Masculin</option>
+                            </select>
+                            <div class="invalid-feedback">
+                                Veuillez sélectionner le sexe.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coordonnées -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-address-book"></i> Coordonnées
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="telephone" class="form-label">
+                                <i class="fas fa-phone"></i> Téléphone
+                            </label>
+                            <input type="tel" 
+                                   class="form-control form-control-lg" 
+                                   id="telephone" 
+                                   name="telephone" 
+                                   placeholder="+225 XX XX XX XX XX"
+                                   pattern="[0-9+\s]+">
+                            <small class="form-text text-muted">Format: +225 XX XX XX XX XX</small>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="zone" class="form-label">
+                                <i class="fas fa-map-marker-alt"></i> Zone <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select form-select-lg" id="zone" name="zone" required>
+                                <option value="">Choisir...</option>
+                                <option value="Grand-Bassam">Grand-Bassam</option>
+                                <option value="Bonoua">Bonoua</option>
+                            </select>
+                            <div class="invalid-feedback">
+                                Veuillez sélectionner la zone.
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="adresse" class="form-label">
+                                <i class="fas fa-home"></i> Adresse Complète
+                            </label>
+                            <textarea class="form-control" 
+                                      id="adresse" 
+                                      name="adresse" 
+                                      rows="3" 
+                                      placeholder="Quartier, rue, repères..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact d'Urgence -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-exclamation-triangle"></i> Contact d'Urgence
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info mb-3">
+                        <i class="fas fa-info-circle"></i> 
+                        Indiquez une personne à contacter en cas d'urgence
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="contact_urgence" class="form-label">
+                                <i class="fas fa-user-shield"></i> Nom du Contact
+                            </label>
+                            <input type="text" 
+                                   class="form-control form-control-lg" 
+                                   id="contact_urgence" 
+                                   name="contact_urgence" 
+                                   placeholder="Nom et prénom">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="telephone_urgence" class="form-label">
+                                <i class="fas fa-phone-alt"></i> Téléphone d'Urgence
+                            </label>
+                            <input type="tel" 
+                                   class="form-control form-control-lg" 
+                                   id="telephone_urgence" 
+                                   name="telephone_urgence" 
+                                   placeholder="+225 XX XX XX XX XX"
+                                   pattern="[0-9+\s]+">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informations Complémentaires -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-clipboard"></i> Informations Complémentaires
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="enceinte" name="enceinte">
+                        <label class="form-check-label" for="enceinte">
+                            <strong>Patiente Enceinte</strong> (Nécessite un suivi CPN)
+                        </label>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="vih" name="vih">
+                        <label class="form-check-label" for="vih">
+                            <strong>Suivi VIH</strong>
+                        </label>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="tuberculose" name="tuberculose">
+                        <label class="form-check-label" for="tuberculose">
+                            <strong>Suivi Tuberculose</strong>
+                        </label>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="sante_mentale" name="sante_mentale">
+                        <label class="form-check-label" for="sante_mentale">
+                            <strong>Suivi Santé Mentale</strong>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+                        <a href="{{ url_for('liste_patients') }}" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-times"></i> Annuler
+                        </a>
+                        <button type="reset" class="btn btn-warning btn-lg">
+                            <i class="fas fa-redo"></i> Réinitialiser
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-save"></i> Enregistrer le Patient
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- Info Card -->
+<div class="row mt-4">
+    <div class="col-lg-8 offset-lg-2">
+        <div class="card border-primary">
+            <div class="card-body">
+                <h6 class="card-title text-primary">
+                    <i class="fas fa-lightbulb"></i> Conseils de saisie
+                </h6>
+                <ul class="mb-0">
+                    <li>Les champs marqués d'un astérisque (<span class="text-danger">*</span>) sont obligatoires</li>
+                    <li>Vérifiez bien l'orthographe des noms et prénoms</li>
+                    <li>Le numéro de dossier sera généré automatiquement</li>
+                    <li>Assurez-vous que les coordonnées sont correctes pour les suivis</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Form Validation
+    (function () {
+        'use strict'
+        var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms).forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                }
+                form.classList.add('was-validated')
+            }, false)
+        })
+    })()
+
+    // Calculate Age
+    document.getElementById('date_naissance').addEventListener('change', function() {
+        const birthDate = new Date(this.value);
+        const today = new Date();
+        const age = today.getFullYear() - birthDate.getFullYear();
+        
+        if (age < 0 || age > 120) {
+            alert('Veuillez vérifier la date de naissance saisie.');
+            this.value = '';
+        }
+    });
+
+    // Auto-format phone number
+    document.querySelectorAll('input[type="tel"]').forEach(function(input) {
+        input.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0) {
+                if (!value.startsWith('225')) {
+                    value = '225' + value;
+                }
+                e.target.value = '+' + value.match(/.{1,3}/g).join(' ');
+            }
+        });
+    });
+</script>
+{% endblock %}

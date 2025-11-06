@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}Connexion - ONG ADJAHI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .login-container {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 0;
+    }
+
+    .login-card {
+        max-width: 450px;
+        width: 100%;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .login-header {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        padding: 2.5rem 2rem;
+        text-align: center;
+    }
+
+    .login-header i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .login-header h2 {
+        margin: 0;
+        font-weight: 700;
+    }
+
+    .login-body {
+        padding: 2.5rem 2rem;
+        background: white;
+    }
+
+    .form-floating {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        border: 2px solid #e2e8f0;
+        padding: 1rem;
+    }
+
+    .form-control:focus {
+        border-color: var(--secondary-color);
+        box-shadow: 0 0 0 0.2rem rgba(56, 178, 172, 0.25);
+    }
+
+    .btn-login {
+        width: 100%;
+        padding: 0.8rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        border: none;
+        transition: all 0.3s;
+    }
+
+    .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(44, 122, 123, 0.3);
+    }
+
+    .forgot-password {
+        text-align: center;
+        margin-top: 1.5rem;
+    }
+
+    .forgot-password a {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .forgot-password a:hover {
+        color: var(--secondary-color);
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block public_content %}
+<div class="container">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fas fa-user-shield"></i>
+                <h2>Connexion</h2>
+                <p class="mb-0">Espace Membres ONG ADJAHI</p>
+            </div>
+            <div class="login-body">
+                <form method="POST" action="{{ url_for('login') }}">
+                    <div class="form-floating mb-3">
+                        <input type="email" 
+                               class="form-control" 
+                               id="email" 
+                               name="email" 
+                               placeholder="name@example.com" 
+                               required>
+                        <label for="email">
+                            <i class="fas fa-envelope"></i> Adresse Email
+                        </label>
+                    </div>
+                    
+                    <div class="form-floating mb-3">
+                        <input type="password" 
+                               class="form-control" 
+                               id="password" 
+                               name="password" 
+                               placeholder="Mot de passe" 
+                               required>
+                        <label for="password">
+                            <i class="fas fa-lock"></i> Mot de passe
+                        </label>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" 
+                               type="checkbox" 
+                               id="remember" 
+                               name="remember">
+                        <label class="form-check-label" for="remember">
+                            Se souvenir de moi
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-login">
+                        <i class="fas fa-sign-in-alt"></i> Se Connecter
+                    </button>
+
+                    <div class="forgot-password">
+                        <a href="#">
+                            <i class="fas fa-question-circle"></i> Mot de passe oublié ?
+                        </a>
+                    </div>
+                </form>
+
+                <hr class="my-4">
+
+                <div class="text-center text-muted">
+                    <small>
+                        <i class="fas fa-shield-alt"></i> 
+                        Connexion sécurisée - Données protégées
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Information Section -->
+    <div class="row mt-5 mb-5">
+        <div class="col-md-4 text-center">
+            <i class="fas fa-lock fa-3x text-primary mb-3"></i>
+            <h5>Sécurisé</h5>
+            <p class="text-muted">Vos données sont protégées par un cryptage de niveau bancaire</p>
+        </div>
+        <div class="col-md-4 text-center">
+            <i class="fas fa-mobile-alt fa-3x text-primary mb-3"></i>
+            <h5>Accessible</h5>
+            <p class="text-muted">Accédez à la plateforme depuis n'importe quel appareil</p>
+        </div>
+        <div class="col-md-4 text-center">
+            <i class="fas fa-chart-line fa-3x text-primary mb-3"></i>
+            <h5>Performant</h5>
+            <p class="text-muted">Suivi en temps réel de toutes vos activités</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,316 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil - ONG ADJAHI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, rgba(44, 122, 123, 0.95) 0%, rgba(56, 178, 172, 0.95) 100%),
+                    url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200') center/cover;
+        color: white;
+        padding: 100px 0;
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .hero-section h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .hero-section p {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+    }
+
+    .stats-section {
+        background: white;
+        padding: 3rem 0;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        margin: -50px auto 3rem;
+        max-width: 90%;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 2rem;
+    }
+
+    .stat-item i {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+    }
+
+    .stat-item h3 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+    }
+
+    .domain-card {
+        text-align: center;
+        padding: 2rem;
+        background: white;
+        border-radius: 10px;
+        height: 100%;
+        transition: all 0.3s;
+    }
+
+    .domain-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .domain-card i {
+        font-size: 3.5rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+    }
+
+    .domain-card h4 {
+        color: var(--dark-color);
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+
+    .testimonial-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        height: 100%;
+    }
+
+    .testimonial-card .quote {
+        font-style: italic;
+        color: #666;
+        margin-bottom: 1rem;
+    }
+
+    .testimonial-card .author {
+        color: var(--primary-color);
+        font-weight: 600;
+    }
+</style>
+{% endblock %}
+
+{% block public_content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container">
+        <h1><i class="fas fa-heart-pulse"></i> ONG ADJAHI</h1>
+        <p>Pour une santé communautaire accessible et de qualité</p>
+        <p class="lead">Grand-Bassam & Bonoua - Côte d'Ivoire</p>
+        <a href="{{ url_for('login') }}" class="btn btn-light btn-lg">
+            <i class="fas fa-sign-in-alt"></i> Accéder à la plateforme
+        </a>
+    </div>
+</div>
+
+<!-- Statistics Section -->
+<div class="container">
+    <div class="stats-section">
+        <div class="row">
+            <div class="col-md-4 stat-item">
+                <i class="fas fa-users"></i>
+                <h3>{{ stats.patients }}</h3>
+                <p class="text-muted">Patients Suivis</p>
+            </div>
+            <div class="col-md-4 stat-item">
+                <i class="fas fa-user-doctor"></i>
+                <h3>{{ stats.membres }}</h3>
+                <p class="text-muted">Membres Actifs</p>
+            </div>
+            <div class="col-md-4 stat-item">
+                <i class="fas fa-baby"></i>
+                <h3>{{ stats.cpn_mois }}</h3>
+                <p class="text-muted">CPN ce Mois</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div class="row mb-5">
+        <div class="col-lg-6">
+            <h2 class="mb-4">
+                <i class="fas fa-info-circle text-primary"></i> Qui sommes-nous ?
+            </h2>
+            <p class="lead">
+                L'ONG ADJAHI est une organisation à but non lucratif dédiée à l'amélioration de la santé 
+                communautaire dans les départements de Grand-Bassam et Bonoua.
+            </p>
+            <p>
+                Avec <strong>110 membres dévoués</strong> et plus de <strong>3 653 patients</strong> suivis, 
+                nous œuvrons chaque jour pour offrir des soins de qualité et un accompagnement personnalisé 
+                aux populations vulnérables.
+            </p>
+            <p>
+                Notre approche holistique couvre la santé mère-enfant, le VIH/SIDA, la tuberculose, 
+                la santé mentale et l'insertion sociale.
+            </p>
+        </div>
+        <div class="col-lg-6">
+            <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=600" 
+                 alt="Équipe médicale" 
+                 class="img-fluid rounded shadow">
+        </div>
+    </div>
+
+    <!-- Domains of Intervention -->
+    <div class="mb-5">
+        <h2 class="text-center mb-5">
+            <i class="fas fa-stethoscope text-primary"></i> Nos Domaines d'Intervention
+        </h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="domain-card">
+                    <i class="fas fa-baby"></i>
+                    <h4>Santé Mère-Enfant</h4>
+                    <p>Suivi prénatal, consultations CPN, accompagnement post-natal et soins pédiatriques.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="domain-card">
+                    <i class="fas fa-virus"></i>
+                    <h4>VIH/SIDA</h4>
+                    <p>Dépistage, traitement ARV, suivi de la charge virale et accompagnement psychosocial.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="domain-card">
+                    <i class="fas fa-lungs"></i>
+                    <h4>Tuberculose</h4>
+                    <p>Dépistage précoce, traitement supervisé et suivi thérapeutique complet.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="domain-card">
+                    <i class="fas fa-brain"></i>
+                    <h4>Santé Mentale</h4>
+                    <p>Consultations psychologiques, thérapies de groupe et sensibilisation communautaire.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="domain-card">
+                    <i class="fas fa-hospital"></i>
+                    <h4>Hépatites Virales</h4>
+                    <p>Dépistage, traitement et prévention des hépatites B et C.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="domain-card">
+                    <i class="fas fa-handshake"></i>
+                    <h4>Réinsertion Sociale</h4>
+                    <p>Accompagnement socio-économique et aide à la réintégration communautaire.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="mb-5">
+        <h2 class="text-center mb-5">
+            <i class="fas fa-comments text-primary"></i> Témoignages
+        </h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="quote">
+                        "Grâce à l'ONG ADJAHI, j'ai pu bénéficier d'un suivi prénatal complet. 
+                        Mon bébé et moi nous portons à merveille. Merci pour votre dévouement !"
+                    </div>
+                    <div class="author">
+                        <i class="fas fa-user-circle"></i> Aminata K. - Grand-Bassam
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="quote">
+                        "L'accompagnement psychologique que j'ai reçu m'a permis de surmonter mes difficultés. 
+                        L'équipe est à l'écoute et professionnelle."
+                    </div>
+                    <div class="author">
+                        <i class="fas fa-user-circle"></i> Jean-Marc D. - Bonoua
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="quote">
+                        "Le suivi de mon traitement VIH est exemplaire. Je me sens soutenu et 
+                        je reprends confiance en l'avenir."
+                    </div>
+                    <div class="author">
+                        <i class="fas fa-user-circle"></i> Marie L. - Grand-Bassam
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white;">
+                <div class="card-body text-center py-5">
+                    <h3 class="mb-4">Rejoignez notre mission pour une meilleure santé communautaire</h3>
+                    <p class="lead mb-4">
+                        Ensemble, nous pouvons faire la différence dans la vie de milliers de personnes.
+                    </p>
+                    <a href="{{ url_for('login') }}" class="btn btn-light btn-lg me-3">
+                        <i class="fas fa-sign-in-alt"></i> Se Connecter
+                    </a>
+                    <a href="#" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-info-circle"></i> En Savoir Plus
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Our Zones -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">
+                <i class="fas fa-map-marker-alt text-primary"></i> Nos Zones d'Intervention
+            </h2>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h4><i class="fas fa-hospital text-primary"></i> Grand-Bassam</h4>
+                    <p>Centre principal de santé communautaire avec des services complets 
+                       de consultations, suivi des pathologies chroniques et santé maternelle.</p>
+                    <ul>
+                        <li>Consultations générales</li>
+                        <li>Suivi CPN1 à CPN4</li>
+                        <li>Dépistage VIH et TB</li>
+                        <li>Consultations psychologiques</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h4><i class="fas fa-hospital text-primary"></i> Bonoua</h4>
+                    <p>Antenne de santé communautaire offrant des soins de proximité 
+                       et un accompagnement des populations rurales.</p>
+                    <ul>
+                        <li>Soins de santé primaires</li>
+                        <li>Sensibilisation communautaire</li>
+                        <li>Suivi des patients chroniques</li>
+                        <li>Actions de prévention</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

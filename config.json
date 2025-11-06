@@ -1,0 +1,35 @@
+{
+    "database": {
+        "host": "localhost",
+        "name": "ong_adjahi",
+        "echo": false,
+        "pool_size": 10,
+        "pool_recycle": 3600
+    },
+    "security": {
+        "session_lifetime_hours": 3
+    },
+    "pagination": {
+        "items_per_page": 10
+    },
+    "zones": [
+        "Grand-Bassam",
+        "Bonoua",
+        "Abidjan",
+        "Bingerville",
+        "Assinie"
+    ],
+    "cpn_types": [
+        "CPN1",
+        "CPN2",
+        "CPN3",
+        "CPN4",
+        "CPN5+"
+    ],
+    "arv_regimens": [
+        "TDF/3TC/DTG",
+        "TDF/3TC/EFV",
+        "AZT/3TC/NVP",
+        "Autre"
+    ]
+}

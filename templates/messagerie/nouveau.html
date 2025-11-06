@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Nouveau message{% endblock %}
+{% block content %}
+<div class="page-header"><h1><i class="fas fa-paper-plane"></i> Nouveau message</h1></div>
+<form method="POST">
+    <div class="card"><div class="card-body">
+        <div class="mb-3"><label>Destinataire</label><select name="destinataire_id" class="form-control" required>
+            <option value="">-- Sélectionner --</option>{% for u in utilisateurs %}<option value="{{ u.id }}">{{ u.prenom }} {{ u.nom }} ({{ u.role }})</option>{% endfor %}
+        </select></div>
+        <div class="mb-3"><label>Sujet</label><input type="text" name="sujet" class="form-control" required></div>
+        <div class="mb-3"><label>Message</label><textarea name="contenu" class="form-control" rows="5" required></textarea></div>
+    </div><div class="card-footer text-end"><button class="btn btn-primary"><i class="fas fa-paper-plane"></i> Envoyer</button>
+    <a href="{{ url_for('messagerie') }}" class="btn btn-secondary">Annuler</a></div></div>
+</form>
+{% endblock %}

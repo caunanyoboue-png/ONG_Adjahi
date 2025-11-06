@@ -1,0 +1,442 @@
+{% extends "base.html" %}
+
+{% block title %}{{ patient.prenom }} {{ patient.nom }} - ONG ADJAHI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .patient-header {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        padding: 2rem;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+    }
+
+    .info-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        margin-bottom: 1.5rem;
+    }
+
+    .info-item {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .info-item:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: #4a5568;
+    }
+
+    .timeline {
+        position: relative;
+        padding-left: 2rem;
+    }
+
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: var(--primary-color);
+    }
+
+    .timeline-item {
+        position: relative;
+        padding: 1rem 0 1rem 2rem;
+        border-left: 3px solid transparent;
+        margin-left: -2rem;
+        padding-left: 3rem;
+    }
+
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -9px;
+        top: 1.5rem;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background: var(--primary-color);
+        border: 3px solid white;
+        box-shadow: 0 0 0 3px var(--primary-color);
+    }
+
+    .nav-pills .nav-link {
+        color: var(--dark-color);
+        font-weight: 500;
+        padding: 1rem 1.5rem;
+        border-radius: 10px;
+    }
+
+    .nav-pills .nav-link.active {
+        background: var(--primary-color);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Patient Header -->
+<div class="patient-header">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <div class="d-flex align-items-center">
+                <div class="me-4">
+                    <div style="width: 80px; height: 80px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-user fa-3x" style="color: var(--primary-color);"></i>
+                    </div>
+                </div>
+                <div>
+                    <h1 class="mb-1">{{ patient.prenom }} {{ patient.nom }}</h1>
+                    <p class="mb-2">
+                        <span class="badge bg-light text-dark">
+                            <i class="fas fa-id-card"></i> {{ patient.numero_dossier }}
+                        </span>
+                        <span class="badge bg-light text-dark">
+                            {% if patient.sexe == 'F' %}
+                                <i class="fas fa-venus"></i> Féminin
+                            {% else %}
+                                <i class="fas fa-mars"></i> Masculin
+                            {% endif %}
+                        </span>
+                        <span class="badge bg-light text-dark">
+                            <i class="fas fa-birthday-cake"></i> 
+                            {% set age = (now().year - patient.date_naissance.year) %}
+                            {{ age }} ans
+                        </span>
+                    </p>
+                    <p class="mb-0">
+                        <i class="fas fa-map-marker-alt"></i> {{ patient.zone }} | 
+                        <i class="fas fa-phone"></i> {{ patient.telephone if patient.telephone else 'Non renseigné' }}
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <div class="btn-group" role="group">
+                <a href="{{ url_for('liste_patients') }}" class="btn btn-light">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </a>
+                <a href="#" class="btn btn-light">
+                    <i class="fas fa-edit"></i> Modifier
+                </a>
+                <a href="#" class="btn btn-light">
+                    <i class="fas fa-print"></i> Imprimer
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Sidebar - Informations Patient -->
+    <div class="col-md-4">
+        <!-- Informations Générales -->
+        <div class="info-card">
+            <h5 class="mb-3">
+                <i class="fas fa-user text-primary"></i> Informations Générales
+            </h5>
+            <div class="info-item">
+                <div class="info-label">Date de Naissance</div>
+                <div>{{ patient.date_naissance.strftime('%d/%m/%Y') }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Adresse</div>
+                <div>{{ patient.adresse if patient.adresse else 'Non renseignée' }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Enregistré le</div>
+                <div>{{ patient.date_enregistrement.strftime('%d/%m/%Y à %H:%M') }}</div>
+            </div>
+        </div>
+
+        <!-- Contact d'Urgence -->
+        <div class="info-card">
+            <h5 class="mb-3">
+                <i class="fas fa-phone-alt text-danger"></i> Contact d'Urgence
+            </h5>
+            {% if patient.contact_urgence %}
+            <div class="info-item">
+                <div class="info-label">Personne à Contacter</div>
+                <div>{{ patient.contact_urgence }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Téléphone</div>
+                <div>
+                    <a href="tel:{{ patient.telephone_urgence }}">
+                        <i class="fas fa-phone"></i> {{ patient.telephone_urgence }}
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <p class="text-muted text-center mb-0">Aucun contact d'urgence renseigné</p>
+            {% endif %}
+        </div>
+
+        <!-- Actions Rapides -->
+        <div class="info-card">
+            <h5 class="mb-3">
+                <i class="fas fa-bolt text-warning"></i> Actions Rapides
+            </h5>
+            <div class="d-grid gap-2">
+                {% if patient.sexe == 'F' %}
+                <a href="{{ url_for('nouvelle_cpn', patient_id=patient.id) }}" class="btn btn-outline-primary">
+                    <i class="fas fa-baby"></i> Nouvelle CPN
+                </a>
+                {% endif %}
+                <a href="{{ url_for('nouveau_suivi_vih', patient_id=patient.id) }}" class="btn btn-outline-warning">
+                    <i class="fas fa-virus"></i> Suivi VIH
+                </a>
+                <a href="#" class="btn btn-outline-danger">
+                    <i class="fas fa-lungs"></i> Suivi TB
+                </a>
+                <a href="#" class="btn btn-outline-info">
+                    <i class="fas fa-brain"></i> Consultation Psy
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content - Onglets -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <!-- Tabs Navigation -->
+                <ul class="nav nav-pills mb-4" id="patientTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="dossier-tab" data-bs-toggle="pill" data-bs-target="#dossier" type="button">
+                            <i class="fas fa-file-medical"></i> Dossier Médical
+                        </button>
+                    </li>
+                    {% if patient.sexe == 'F' %}
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="cpn-tab" data-bs-toggle="pill" data-bs-target="#cpn" type="button">
+                            <i class="fas fa-baby"></i> CPN
+                            <span class="badge bg-success">{{ patient.consultations_prenatales|length }}</span>
+                        </button>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="vih-tab" data-bs-toggle="pill" data-bs-target="#vih" type="button">
+                            <i class="fas fa-virus"></i> VIH
+                            <span class="badge bg-warning">{{ patient.suivi_vih|length }}</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="historique-tab" data-bs-toggle="pill" data-bs-target="#historique" type="button">
+                            <i class="fas fa-history"></i> Historique
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Tabs Content -->
+                <div class="tab-content" id="patientTabsContent">
+                    <!-- Dossier Médical -->
+                    <div class="tab-pane fade show active" id="dossier" role="tabpanel">
+                        <h5 class="mb-3">
+                            <i class="fas fa-notes-medical text-primary"></i> Dossier Médical
+                        </h5>
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            <strong>Patient actif</strong> - Enregistré depuis le {{ patient.date_enregistrement.strftime('%d/%m/%Y') }}
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="card border-primary">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-baby fa-3x text-primary mb-3"></i>
+                                        <h3 class="mb-1">{{ patient.consultations_prenatales|length }}</h3>
+                                        <p class="text-muted mb-0">Consultations CPN</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card border-warning">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-virus fa-3x text-warning mb-3"></i>
+                                        <h3 class="mb-1">{{ patient.suivi_vih|length }}</h3>
+                                        <p class="text-muted mb-0">Suivis VIH</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card border-danger">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-lungs fa-3x text-danger mb-3"></i>
+                                        <h3 class="mb-1">{{ patient.suivi_tuberculose|length }}</h3>
+                                        <p class="text-muted mb-0">Suivis TB</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card border-info">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-brain fa-3x text-info mb-3"></i>
+                                        <h3 class="mb-1">{{ patient.suivi_sante_mentale|length }}</h3>
+                                        <p class="text-muted mb-0">Consultations Psy</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CPN Tab -->
+                    {% if patient.sexe == 'F' %}
+                    <div class="tab-pane fade" id="cpn" role="tabpanel">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0">
+                                <i class="fas fa-baby text-success"></i> Consultations Prénatales
+                            </h5>
+                            <a href="{{ url_for('nouvelle_cpn', patient_id=patient.id) }}" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Nouvelle CPN
+                            </a>
+                        </div>
+
+                        {% if patient.consultations_prenatales %}
+                        <div class="timeline">
+                            {% for cpn in patient.consultations_prenatales %}
+                            <div class="timeline-item">
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <h6>
+                                                <span class="badge bg-success">{{ cpn.type_cpn }}</span>
+                                                {{ cpn.date_consultation.strftime('%d/%m/%Y') }}
+                                            </h6>
+                                            <small class="text-muted">
+                                                Dr. {{ cpn.medecin.prenom }} {{ cpn.medecin.nom }}
+                                            </small>
+                                        </div>
+                                        <div class="mt-2">
+                                            <small>
+                                                <strong>Âge gestationnel:</strong> {{ cpn.age_gestationnel }} semaines |
+                                                <strong>Poids:</strong> {{ cpn.poids }} kg |
+                                                <strong>TA:</strong> {{ cpn.tension_arterielle }}
+                                            </small>
+                                        </div>
+                                        {% if cpn.observations %}
+                                        <div class="mt-2">
+                                            <small><strong>Observations:</strong> {{ cpn.observations }}</small>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-baby fa-4x text-muted mb-3"></i>
+                            <p class="text-muted">Aucune consultation prénatale enregistrée</p>
+                            <a href="{{ url_for('nouvelle_cpn', patient_id=patient.id) }}" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Créer la première CPN
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+
+                    <!-- VIH Tab -->
+                    <div class="tab-pane fade" id="vih" role="tabpanel">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0">
+                                <i class="fas fa-virus text-warning"></i> Suivi VIH
+                            </h5>
+                            <a href="{{ url_for('nouveau_suivi_vih', patient_id=patient.id) }}" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Nouveau Suivi
+                            </a>
+                        </div>
+
+                        {% if patient.suivi_vih %}
+                        <div class="timeline">
+                            {% for suivi in patient.suivi_vih %}
+                            <div class="timeline-item">
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <h6>
+                                                <span class="badge bg-{{ 'danger' if suivi.statut == 'positif' else 'success' }}">
+                                                    {{ suivi.statut|upper }}
+                                                </span>
+                                                {{ suivi.date_depistage.strftime('%d/%m/%Y') }}
+                                            </h6>
+                                        </div>
+                                        {% if suivi.regime_arv %}
+                                        <div class="mt-2">
+                                            <small>
+                                                <strong>Régime ARV:</strong> {{ suivi.regime_arv }} |
+                                                <strong>CD4:</strong> {{ suivi.cd4 }} |
+                                                <strong>Charge virale:</strong> {{ suivi.charge_virale }}
+                                            </small>
+                                        </div>
+                                        {% endif %}
+                                        {% if suivi.prochain_rdv %}
+                                        <div class="mt-2">
+                                            <small class="text-primary">
+                                                <i class="fas fa-calendar"></i> 
+                                                Prochain RDV: {{ suivi.prochain_rdv.strftime('%d/%m/%Y') }}
+                                            </small>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-virus fa-4x text-muted mb-3"></i>
+                            <p class="text-muted">Aucun suivi VIH enregistré</p>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Historique Tab -->
+                    <div class="tab-pane fade" id="historique" role="tabpanel">
+                        <h5 class="mb-3">
+                            <i class="fas fa-history text-info"></i> Historique Complet
+                        </h5>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="card mb-2">
+                                    <div class="card-body">
+                                        <small>
+                                            <i class="fas fa-user-plus text-success"></i>
+                                            <strong>Patient enregistré</strong>
+                                            <span class="float-end text-muted">
+                                                {{ patient.date_enregistrement.strftime('%d/%m/%Y %H:%M') }}
+                                            </span>
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Auto-activate tab from URL hash
+    if (window.location.hash) {
+        const tabTrigger = document.querySelector(`button[data-bs-target="${window.location.hash}"]`);
+        if (tabTrigger) {
+            const tab = new bootstrap.Tab(tabTrigger);
+            tab.show();
+        }
+    }
+</script>
+{% endblock %}

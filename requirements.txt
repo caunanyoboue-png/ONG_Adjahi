@@ -1,0 +1,4 @@
+Flask
+Flask-SQLAlchemy
+PyMySQL  # <-- Ajouter cette ligne
+# ... toute autre dépendance
